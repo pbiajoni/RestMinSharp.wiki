@@ -1,14 +1,5 @@
 
-   public static class ClientContextConfig
-    {
-        public static void AddClientContextConfiguration(this IServiceCollection services, IConfiguration configuration)
-        {
-            string clientApiUrl = configuration.GetSection("ClientAPI:Url").Value;
-            services.AddScoped<ClientContext>(x => ActivatorUtilities.CreateInstance<ClientContext>(
-                x, clientApiUrl
-                ));
-        }
-    }
+   
 
     public static class ClientContextConfig
     {
@@ -20,8 +11,6 @@
              ));
         }
     }
-
-
     public class HealthInsuranceService : IHealthInsuranceService
     {
         private readonly ClientContext _clientContext;
